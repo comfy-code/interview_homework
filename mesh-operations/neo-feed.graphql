@@ -1,0 +1,6 @@
+query GetNeoFeed($startDate: String, $endDate: String) {
+  getNEOFeed(startDate: $startDate, endDate: $endDate) {
+    element_count
+    near_earth_objects
+  }
+}

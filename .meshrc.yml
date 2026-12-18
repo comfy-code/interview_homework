@@ -1,0 +1,21 @@
+documents:
+  - ./mesh-operations/neo-feed.graphql
+sources:
+  - name: NasaNeoFeed
+    handler:
+      jsonSchema:
+        endpoint: https://api.nasa.gov/neo/rest/v1
+        queryParams:
+          api_key: DEMO_KEY
+        operations:
+          - type: Query
+            field: getNEOFeed
+            path: /feed?start_date={args.startDate}&end_date={args.endDate}
+            method: GET
+            responseSchema: ./json-schemas/neo.feed.schema.json
+            responseTypeName: NasaNeoFeedResponse
+            argTypeMap:
+              startDate:
+                type: string
+              endDate:
+                type: string
