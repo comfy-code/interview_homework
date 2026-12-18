@@ -1,0 +1,17 @@
+import { createYoga } from 'graphql-yoga';
+import { buildHTTPExecutor } from '@graphql-tools/executor-http';
+import { genSchema } from '../src/schema';
+import plugins from '../src/envelop/index';
+
+console.profile = jest.fn();
+const schema = genSchema();
+
+const yoga = createYoga({ schema, plugins });
+
+export const createExecutor = (client?: string) =>
+  buildHTTPExecutor({
+    fetch: yoga.fetch,
+    ...(client === undefined ? {} : { headers: { client } }),
+  });
+
+export const executor = createExecutor('test-client');

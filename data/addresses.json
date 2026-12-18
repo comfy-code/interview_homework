@@ -1,0 +1,18 @@
+{
+  "jack": {
+    "street": "123 Street St.",
+    "city": "Sometown",
+    "zipcode": "43215"
+  },
+  "jill": {
+    "street": "234 Other St",
+    "city": "Townville",
+    "zipcode": "32145"
+  },
+  "bob": {
+    "street": "13 Santa Ln",
+    "city": "Charlotte",
+    "state": "NC",
+    "zipcode": "28262"
+  }
+}
